@@ -23,6 +23,12 @@ set(TRIVIA_FILES
         game_modes/classic_mode.h
         game_modes/chaos_mode.cpp
         game_modes/chaos_mode.h
+        game_modes/break_the_bank_mode.cpp
+        game_modes/break_the_bank_mode.h
+        game_modes/trial_mode.cpp
+        game_modes/trial_mode.h
+        terminal_trivia.cpp
+        terminal_trivia.h
 )
 set(TEST_SOURCES
         tests/test_runner.cpp

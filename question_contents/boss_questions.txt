@@ -1,0 +1,14 @@
+# ==============================================================================
+# TERMINAL TRIVIA - FINAL BOSS QUESTIONS
+# Format: Category|MC|Question|CorrectAnswer|Distractor1|Distractor2|Distractor3
+# ==============================================================================
+Boss|MC|Which chemical element has the highest melting point of all pure metals?|Tungsten|Osmium|Tantalum|Rhenium
+Boss|MC|In what year was the Treaty of Westphalia signed, ending the Thirty Years' War?|1648|1618|1688|1713
+Boss|MC|Which NFL player holds the single-season record for most rushing yards (2,105)?|Eric Dickerson|Adrian Peterson|Barry Sanders|Jamal Lewis
+Boss|MC|What is the deepest known point in Earth's seabed, located in the Mariana Trench?|Challenger Deep|Horizon Deep|Sirena Deep|Tonga Trench
+Boss|MC|Who composed the famous unfinished opera Turandot, first performed in 1926?|Giacomo Puccini|Giuseppe Verdi|Gioachino Rossini|Gaetano Donizetti
+Boss|MC|Which Shakespeare play is the shortest tragedy he ever wrote?|Macbeth|Othello|King Lear|Titus Andronicus
+Boss|MC|What is the only planet in our solar system that rotates clockwise on its axis (retrograde rotation) besides Uranus?|Venus|Mercury|Mars|Neptune
+Boss|MC|In computer science, what is the worst-case time complexity of Quicksort?|O(n^2)|O(n log n)|O(n)|O(log n)
+Boss|MC|Which Byzantine Emperor commissioned the construction of the Hagia Sophia in 532 AD?|Justinian I|Constantine the Great|Basil II|Heraclius
+Boss|MC|Which author won the Nobel Prize in Literature in 1954 for mastery of the art of narrative, notably in The Old Man and the Sea?|Ernest Hemingway|William Faulkner|John Steinbeck|Albert Camus

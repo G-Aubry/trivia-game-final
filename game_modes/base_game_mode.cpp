@@ -26,7 +26,7 @@ void base_game_mode::recordRoundStats(const base_round& round) {
     activeStreak = round.getCurrentStreak();
     overallBestStreak = std::max(overallBestStreak, round.getBestStreak());
     totalCorrect += round.getCorrectCount();
-    totalQuestionsAnswered += static_cast<int>(round.getQuestionCount());
+    totalQuestionsAnswered += round.getQuestionsAttempted();
 }
 
 void base_game_mode::displayModeBanner(std::ostream& out) const {

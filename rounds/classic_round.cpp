@@ -24,7 +24,7 @@ void classic_round::displayRoundSummary(std::ostream& out) const {
     size_t total = questions.size();
     double accuracy = (total > 0) ? (static_cast<double>(correctCount) / total) * PERCENT_MULTIPLIER : 0.0;
     out << "----------------------------------------\n";
-    out << "  ROUND SUMMARY (" << category << ")\n";
+    out << "  " << category << " Round Summary: " << "\n";
     out << "  Score:       " << roundScore << " pts\n";
     out << "  Accuracy:    " << correctCount << "/" << total
         << " (" << std::fixed << std::setprecision(1) << accuracy << "%)\n";

@@ -34,7 +34,7 @@ void chaos_mode::executeGame(std::istream& in, std::ostream& out) {
     for (size_t i = 0; i < actualRounds; ++i) {
         int multiplier = 1 + static_cast<int>(i / ROUND_MULTIPLIER_STEP);
         out << "\n>>> CHAOS ROUND " << (i + 1) << " OF " << actualRounds
-            << " (" << multiplier << "x SCORE MULTIPLIER) <<<\n";
+            << " (" << multiplier << "x SCORE MULTIPLIER) <<<";
         playChaosRoundSlice(pool, i * questionsPerRound, questionsPerRound, multiplier, in, out);
     }
 }

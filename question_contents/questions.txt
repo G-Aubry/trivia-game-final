@@ -1,12 +1,12 @@
 # ==============================================================================
-# TERMINAL TRIVIA - MASTER QUESTION BANK (120 Questions)
+# TERMINAL TRIVIA - MASTER QUESTION BANK (300 Questions)
 # Format:
 #   Category|MC|Question|CorrectAnswer|Distractor1|Distractor2|Distractor3
 #   Category|TF|Question|CorrectAnswer
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# SPORTS 
+# SPORTS (35 MC, 15 TF)
 # ------------------------------------------------------------------------------
 Sports|MC|Which NFL quarterback led the Chicago Bears to victory in Super Bowl XX?|Jim McMahon|Sid Luckman|Jay Cutler|Rex Grossman
 Sports|MC|How many regulation innings are played in a standard Major League Baseball game?|9|7|8|10
@@ -22,15 +22,44 @@ Sports|MC|Which swimmer won eight gold medals at the 2008 Beijing Summer Olympic
 Sports|MC|What is the distance of a standard Olympic marathon?|26.2 miles|24.5 miles|25.0 miles|27.1 miles
 Sports|MC|Which city hosted the 2016 Summer Olympic Games?|Rio de Janeiro|Tokyo|London|Beijing
 Sports|MC|In baseball, what term describes a batter hitting a home run with the bases loaded?|Grand Slam|Walk-off|Cycle|Shutout
+Sports|MC|Which NFL franchise is the only team in league history to complete an undefeated season and win the Super Bowl?|Miami Dolphins|New England Patriots|San Francisco 49ers|Pittsburgh Steelers
+Sports|MC|Who holds the NFL all-time career record for passing touchdowns?|Tom Brady|Drew Brees|Peyton Manning|Brett Favre
+Sports|MC|Which NFL running back holds the all-time career rushing yards record?|Emmitt Smith|Walter Payton|Barry Sanders|Frank Gore
+Sports|MC|Which NFL wide receiver holds the all-time records for career receptions, receiving yards, and receiving touchdowns?|Jerry Rice|Randy Moss|Terrell Owens|Larry Fitzgerald
+Sports|MC|Which team won Super Bowl I in January 1967?|Green Bay Packers|Kansas City Chiefs|Dallas Cowboys|Oakland Raiders
+Sports|MC|How many yards is a standard NFL playing field from goal line to goal line?|100 yards|110 yards|120 yards|80 yards
+Sports|MC|Which NFL defensive player is tied with Bruce Smith for the official single-season sack record of 22.5?|Michael Strahan|Lawrence Taylor|Reggie White|J.J. Watt
+Sports|MC|Which NFL franchise won four Super Bowls in six seasons during the 1970s?|Pittsburgh Steelers|Dallas Cowboys|Oakland Raiders|Minnesota Vikings
+Sports|MC|In the NFL, how many points is a standard field goal worth?|3|1|2|6
+Sports|MC|Which quarterback threw 55 touchdown passes in the 2013 NFL regular season to set the single-season record?|Peyton Manning|Tom Brady|Patrick Mahomes|Dan Marino
+Sports|MC|Which NFL team plays its home games at Lambeau Field?|Green Bay Packers|Chicago Bears|Minnesota Vikings|Detroit Lions
+Sports|MC|Who won the Super Bowl LV MVP award while quarterbacking the Tampa Bay Buccaneers?|Tom Brady|Rob Gronkowski|Mike Evans|Devin White
+Sports|MC|Which NFL award is given annually to the league's top defensive player?|AP Defensive Player of the Year|Walter Payton Man of the Year|Heisman Trophy|Lombardi Trophy
+Sports|MC| Which NBA player scored 100 points in a single game on March 2, 1962?|Wilt Chamberlain|Kobe Bryant|Michael Jordan|Kareem Abdul-Jabbar
+Sports|MC|Who is the NBA's all-time career scoring leader?|LeBron James|Kareem Abdul-Jabbar|Karl Malone|Kobe Bryant
+Sports|MC|Which NBA player holds the all-time career record for three-pointers made?|Stephen Curry|Ray Allen|Reggie Miller|James Harden
+Sports|MC|How many NBA championships did Michael Jordan win with the Chicago Bulls?|6|5|7|4
+Sports|MC|Which NBA legend won a record 11 championships as a player with the Boston Celtics?|Bill Russell|Larry Bird|Bob Cousy|John Havlicek
+Sports|MC|What is the height of a regulation NBA basketball hoop from the floor to the rim?|10 feet|9 feet 6 inches|10 feet 6 inches|11 feet
+Sports|MC|Which NBA player holds the all-time career record for assists?|John Stockton|Jason Kidd|Chris Paul|Magic Johnson
 Sports|TF|A regulation soccer match consists of two 45-minute halves.|True
 Sports|TF|In golf, a score of one stroke under par on a hole is called an eagle.|False
 Sports|TF|The Stanley Cup is awarded annually to the NHL playoff champion.|True
 Sports|TF|A standard bowling game consists of 12 frames.|False
 Sports|TF|The Olympic rings represent the five inhabited continents of the world.|True
 Sports|TF|In volleyball, a team is allowed up to four hits before returning the ball over the net.|False
+Sports|TF|The Vince Lombardi Trophy is awarded each year to the winner of the NFL Super Bowl.|True
+Sports|TF|In the NFL, a touchdown is worth 7 points before the extra-point attempt.|False
+Sports|TF|The Buffalo Bills appeared in four consecutive Super Bowls from Super Bowl XXV through XXVIII.|True
+Sports|TF|An NFL team is allowed 12 players on the field during a live play.|False
+Sports|TF|The Cleveland Browns and Detroit Lions have never played in a Super Bowl.|True
+Sports|TF|In the NFL, a punt returner can score a touchdown by returning a kick into the opposing end zone.|True
+Sports|TF|A regulation NBA game consists of four 12-minute quarters.|True
+Sports|TF|In the NBA, a player fouls out of a game upon committing their fifth personal foul.|False
+Sports|TF|The NBA shot clock gives the offensive team 24 seconds to attempt a field goal.|True
 
 # ------------------------------------------------------------------------------
-# LITERATURE
+# LITERATURE (35 MC, 15 TF)
 # ------------------------------------------------------------------------------
 Literature|MC|Who wrote the dystopian novel 1984?|George Orwell|Aldous Huxley|Ray Bradbury|Kurt Vonnegut
 Literature|MC|What is the name of the white whale in Herman Melville's Moby-Dick?|Moby-Dick|Leviathan|Nautilus|Kraken
@@ -46,15 +75,44 @@ Literature|MC|Who wrote To Kill a Mockingbird?|Harper Lee|Toni Morrison|Flannery
 Literature|MC|In Charles Dickens's A Christmas Carol, how many spirits visit Ebenezer Scrooge in total?|4|2|3|5
 Literature|MC|Which dystopian novel features Montag, a fireman whose job is to burn books?|Fahrenheit 451|Brave New World|The Giver|Animal Farm
 Literature|MC|Who wrote the Sherlock Holmes detective stories?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|G.K. Chesterton
+Literature|MC|Who wrote the classic adventure novel Treasure Island?|Robert Louis Stevenson|Jules Verne|Daniel Defoe|Rudyard Kipling
+Literature|MC|Which author created the fictional detective Hercule Poirot?|Agatha Christie|Dorothy L. Sayers|Arthur Conan Doyle|Raymond Chandler
+Literature|MC|Who wrote The Catcher in the Rye?|J.D. Salinger|Jack Kerouac|John Steinbeck|Kurt Vonnegut
+Literature|MC|In George Orwell's Animal Farm, what species of animals take control of the farm?|Pigs|Horses|Dogs|Sheep
+Literature|MC|Who wrote the Gothic horror novel Dracula?|Bram Stoker|Mary Shelley|Edgar Allan Poe|H.P. Lovecraft
+Literature|MC|Which epic poem by Dante Alighieri describes a journey through Hell, Purgatory, and Paradise?|The Divine Comedy|Paradise Lost|The Aeneid|Beowulf
+Literature|MC|Who wrote The Grapes of Wrath, set during the Great Depression Dust Bowl?|John Steinbeck|Ernest Hemingway|William Faulkner|Sinclair Lewis
+Literature|MC|What is the name of the captain of the submarine Nautilus in Twenty Thousand Leagues Under the Seas?|Captain Nemo|Captain Ahab|Captain Hook|Captain Flint
+Literature|MC|Who wrote the play Romeo and Juliet?|William Shakespeare|Christopher Marlowe|Ben Jonson|Oscar Wilde
+Literature|MC|Which novel by Aldous Huxley depicts a futuristic World State conditioned by Soma and technology?|Brave New World|1984|We|The Handmaid's Tale
+Literature|MC|Who wrote Little Women?|Louisa May Alcott|Jane Austen|Charlotte Bronte|George Eliot
+Literature|MC|In J.R.R. Tolkien's The Hobbit, what is the name of the dragon guarding the Lonely Mountain?|Smaug|Glaurung|Ancalagon|Falkor
+Literature|MC|Who wrote the poem "The Raven"?|Edgar Allan Poe|Walt Whitman|Robert Frost|Emily Dickinson
+Literature|MC|Which American author wrote The Adventures of Huckleberry Finn?|Mark Twain|Nathaniel Hawthorne|Herman Melville|Washington Irving
+Literature|MC|Who wrote the science fiction novel Dune?|Frank Herbert|Isaac Asimov|Arthur C. Clarke|Philip K. Dick
+Literature|MC|In Harper Lee's To Kill a Mockingbird, what is the first name of Scout's father, Atticus?|Atticus|Jem|Boo|Calpurnia
+Literature|MC|Which British author wrote Charlie and the Chocolate Factory?|Roald Dahl|C.S. Lewis|J.M. Barrie|Beatrix Potter
+Literature|MC|Who wrote the novel Jane Eyre?|Charlotte Bronte|Emily Bronte|Anne Bronte|Jane Austen
+Literature|MC|What is the name of Don Quixote's loyal squire?|Sancho Panza|Rocinante|Dulcinea|Iago
+Literature|MC|Who wrote the epic poem Paradise Lost?|John Milton|Geoffrey Chaucer|Alexander Pope|William Blake
 Literature|TF|Don Quixote was originally written in Spanish by Miguel de Cervantes.|True
 Literature|TF|Mark Twain's real name was Samuel Langhorne Clemens.|True
 Literature|TF|William Shakespeare wrote The Canterbury Tales.|False
 Literature|TF|In Harry Potter, Hogwarts is divided into four student houses.|True
 Literature|TF|George Orwell's Animal Farm is set on a farm originally called Manor Farm.|True
 Literature|TF|Edgar Allan Poe wrote the famous poem "The Road Not Taken".|False
+Literature|TF|Ernest Hemingway won the Nobel Prize in Literature in 1954.|True
+Literature|TF|Mary Shelley wrote Frankenstein when she was still a teenager.|True
+Literature|TF|The Odyssey was originally written in Latin by the Roman poet Virgil.|False
+Literature|TF|F. Scott Fitzgerald's The Great Gatsby is narrated by Nick Carraway.|True
+Literature|TF|Jane Austen published all of her major novels during the 20th century.|False
+Literature|TF|In Charles Dickens's Oliver Twist, the title character is an orphan boy in London.|True
+Literature|TF|J.R.R. Tolkien served as a professor of Anglo-Saxon and English at Oxford University.|True
+Literature|TF|Charlotte Bronte wrote Wuthering Heights.|False
+Literature|TF|Lewis Carroll wrote Alice's Adventures in Wonderland.|True
 
 # ------------------------------------------------------------------------------
-# HISTORY
+# HISTORY (35 MC, 15 TF)
 # ------------------------------------------------------------------------------
 History|MC|In what year did the Berlin Wall fall?|1989|1987|1991|1985
 History|MC|Who was the first President of the United States?|George Washington|Thomas Jefferson|John Adams|James Madison
@@ -70,15 +128,44 @@ History|MC|Who led the famous nonviolent independence movement in India against 
 History|MC|Which ancient wonder of the world was located in Alexandria, Egypt?|Lighthouse of Alexandria|Colossus of Rhodes|Hanging Gardens|Temple of Artemis
 History|MC|What was the name of the ship that carried the Pilgrims to Plymouth in 1620?|Mayflower|Santa Maria|Endeavour|Beagle
 History|MC|Which US President issued the Emancipation Proclamation in 1863?|Abraham Lincoln|Ulysses S. Grant|Andrew Johnson|James Buchanan
+History|MC|In what year was the United States Constitution signed in Philadelphia?|1787|1776|1781|1791
+History|MC|Which 1863 battle in Pennsylvania is widely considered the turning point of the American Civil War?|Battle of Gettysburg|Battle of Antietam|Battle of Bull Run|Battle of Shiloh
+History|MC|Who served as the first Secretary of the Treasury of the United States?|Alexander Hamilton|Thomas Jefferson|John Jay|Henry Knox
+History|MC|Which U.S. Constitutional Amendment abolished slavery throughout the United States?|13th Amendment|14th Amendment|15th Amendment|19th Amendment
+History|MC|What was the name of the U.S. program that rebuilt Western Europe after World War II?|Marshall Plan|New Deal|Truman Doctrine|Manhattan Project
+History|MC|Which U.S. President delivered the Gettysburg Address in November 1863?|Abraham Lincoln|Andrew Johnson|Ulysses S. Grant|James K. Polk
+History|MC|In what year did the United States enter World War II following the attack on Pearl Harbor?|1941|1939|1940|1942
+History|MC|Which 1803 land acquisition doubled the size of the United States?|Louisiana Purchase|Gadsden Purchase|Alaska Purchase|Treaty of Guadalupe Hidalgo
+History|MC|Who was the only U.S. President to serve more than two terms in office?|Franklin D. Roosevelt|Theodore Roosevelt|George Washington|Woodrow Wilson
+History|MC|Which amendment to the U.S. Constitution granted women the right to vote in 1920?|19th Amendment|18th Amendment|21st Amendment|15th Amendment
+History|MC|What was the first permanent English settlement in North America, founded in 1607?|Jamestown|Plymouth|Roanoke|Boston
+History|MC|Which U.S. President authorized the purchase of Alaska from Russia in 1867?|Andrew Johnson|Abraham Lincoln|Ulysses S. Grant|Rutherford B. Hayes
+History|MC|Who was the commanding general of the Continental Army during the American Revolutionary War?|George Washington|Nathanael Greene|Horatio Gates|Marquis de Lafayette
+History|MC|Which 1773 protest in Massachusetts involved colonists dumping chests of tea into a harbor?|Boston Tea Party|Stamp Act Congress|Shays' Rebellion|Whiskey Rebellion
+History|MC|Who was the first woman appointed to the Supreme Court of the United States?|Sandra Day O'Connor|Ruth Bader Ginsburg|Sonia Sotomayor|Elena Kagan
+History|MC|Which U.S. civil rights leader delivered the "I Have a Dream" speech in Washington, D.C. in 1963?|Martin Luther King Jr.|Malcolm X|John Lewis|Thurgood Marshall
+History|MC|What was the name of the secret World War II research project that developed the first nuclear weapons?|Manhattan Project|Apollo Program|Project Blue Book|Operation Overlord
+History|MC|Which U.S. President signed the Civil Rights Act of 1964 into law?|Lyndon B. Johnson|John F. Kennedy|Richard Nixon|Dwight D. Eisenhower
+History|MC|In which city was the Declaration of Independence adopted on July 4, 1776?|Philadelphia|Boston|New York City|Washington, D.C.
+History|MC|Which conflict between the United States and Great Britain lasted from 1812 to 1815?|War of 1812|American Revolutionary War|Seven Years' War|Mexican-American War
 History|TF|The Great Wall of China is visible as a continuous man-made highway from the Moon with the naked eye.|False
 History|TF|Cleopatra was the last active ruler of the Ptolemaic Kingdom of Egypt.|True
 History|TF|The United States purchased the Louisiana Territory from Spain in 1803.|False
 History|TF|Yuri Gagarin was the first human to journey into outer space.|True
 History|TF|The Rosetta Stone helped scholars decipher Egyptian hieroglyphs.|True
 History|TF|World War I began in the year 1918.|False
+History|TF|The Bill of Rights consists of the first ten amendments to the United States Constitution.|True
+History|TF|John Adams and Thomas Jefferson both died on July 4, 1826, the 50th anniversary of the Declaration of Independence.|True
+History|TF|The American Civil War ended with General Robert E. Lee's surrender at Appomattox Court House in 1865.|True
+History|TF|Benjamin Franklin served as the second President of the United States.|False
+History|TF|The Hoover Dam was constructed during the Great Depression along the border of Nevada and Arizona.|True
+History|TF|The 18th Amendment established Prohibition in the United States.|True
+History|TF|The Erie Canal connected the Hudson River to Lake Erie when it opened in 1825.|True
+History|TF|Theodore Roosevelt was the youngest person to ever assume the U.S. presidency.|True
+History|TF|The United States acquired Florida from France in 1819.|False
 
 # ------------------------------------------------------------------------------
-# GEOGRAPHY
+# GEOGRAPHY (35 MC, 15 TF)
 # ------------------------------------------------------------------------------
 Geography|MC|What is the capital city of Australia?|Canberra|Sydney|Melbourne|Perth
 Geography|MC|Which river is the longest in the world by traditional measurement?|Nile|Amazon|Yangtze|Mississippi
@@ -94,15 +181,44 @@ Geography|MC|Which strait separates Asia from North America at their closest poi
 Geography|MC|In which country would you find the ancient city of Petra?|Jordan|Egypt|Lebanon|Syria
 Geography|MC|Which Great Lake is the largest by surface area?|Lake Superior|Lake Michigan|Lake Huron|Lake Erie
 Geography|MC|What is the capital city of Japan?|Tokyo|Kyoto|Osaka|Hiroshima
+Geography|MC|Which U.S. state is the largest by total land area?|Alaska|Texas|California|Montana
+Geography|MC|Which U.S. state is the smallest by total land area?|Rhode Island|Delaware|Connecticut|Hawaii
+Geography|MC|What is the highest mountain peak in North America, located in Alaska?|Denali|Mount Rainier|Mount Whitney|Pikes Peak
+Geography|MC|Which major U.S. river forms much of the border between Texas and Mexico?|Rio Grande|Colorado River|Arkansas River|Red River
+Geography|MC|What is the capital city of the U.S. state of Illinois?|Springfield|Chicago|Peoria|Rockford
+Geography|MC|Which U.S. national park was the first national park established in the world in 1872?|Yellowstone|Yosemite|Grand Canyon|Glacier
+Geography|MC|Which U.S. state is composed entirely of islands in the Pacific Ocean?|Hawaii|Alaska|Florida|Washington
+Geography|MC|What is the capital city of the U.S. state of California?|Sacramento|Los Angeles|San Francisco|San Diego
+Geography|MC|Which U.S. state shares a border with only one other U.S. state?|Maine|Florida|Washington|Michigan
+Geography|MC|Which U.S. mountain range stretches from Alabama and Georgia north into Canada?|Appalachian Mountains|Rocky Mountains|Sierra Nevada|Cascade Range
+Geography|MC|What is the capital city of the U.S. state of New York?|Albany|New York City|Buffalo|Syracuse
+Geography|MC|Which U.S. state contains the lowest elevation point in North America, Badwater Basin in Death Valley?|California|Nevada|Arizona|Utah
+Geography|MC|Which U.S. river is the longest in North America by total length?|Missouri River|Mississippi River|Yukon River|Colorado River
+Geography|MC|What is the capital city of the U.S. state of Wisconsin?|Madison|Milwaukee|Green Bay|Kenosha
+Geography|MC|Which four U.S. states meet at the Four Corners Monument?|Arizona, Colorado, New Mexico, Utah|Arizona, Nevada, New Mexico, Utah|Colorado, Kansas, New Mexico, Oklahoma|Idaho, Montana, Utah, Wyoming
+Geography|MC|Which U.S. state is known as the "Sunshine State"?|Florida|California|Arizona|Texas
+Geography|MC|What is the capital city of the U.S. state of Texas?|Austin|Houston|Dallas|San Antonio
+Geography|MC|Which U.S. state is divided into an Upper Peninsula and a Lower Peninsula?|Michigan|Wisconsin|Minnesota|Maine
+Geography|MC|In which U.S. state is Mount Rushmore National Memorial located?|South Dakota|North Dakota|Wyoming|Montana
+Geography|MC|Which body of water borders the U.S. states of Texas, Louisiana, Mississippi, Alabama, and Florida?|Gulf of Mexico|Atlantic Ocean|Chesapeake Bay|Pacific Ocean
 Geography|TF|Africa is the only continent situated in all four hemispheres.|True
 Geography|TF|Iceland is covered mostly by thick forests and tropical rainforests.|False
 Geography|TF|The Amazon Rainforest is located primarily in Brazil.|True
 Geography|TF|Lake Michigan is the only Great Lake located entirely within the United States.|True
 Geography|TF|Madrid is the capital city of Portugal.|False
 Geography|TF|The Dead Sea is one of the saltiest bodies of water on Earth.|True
+Geography|TF|Alaska is the only U.S. state that borders Russia across the Bering Strait.|True
+Geography|TF|New York City is the capital of New York State.|False
+Geography|TF|Colorado is the only U.S. state whose boundaries are formed entirely by lines of latitude and longitude.|False
+Geography|TF|The Mississippi River flows southward and empties into the Gulf of Mexico.|True
+Geography|TF|Hawaii is the southernmost state in the United States.|True
+Geography|TF|Chicago is the capital city of Illinois.|False
+Geography|TF|The Grand Canyon was carved primarily by the Colorado River in Arizona.|True
+Geography|TF|Texas shares an international land border with Canada.|False
+Geography|TF|Washington, D.C. is located along the Potomac River between Maryland and Virginia.|True
 
 # ------------------------------------------------------------------------------
-# ENTERTAINMENT
+# ENTERTAINMENT (35 MC, 15 TF)
 # ------------------------------------------------------------------------------
 Entertainment|MC|Who directed the 1993 dinosaur blockbuster Jurassic Park?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott
 Entertainment|MC|Which Nintendo character first appeared as "Jumpman" in the 1981 arcade game Donkey Kong?|Mario|Luigi|Wario|Link
@@ -118,15 +234,44 @@ Entertainment|MC|Which actor portrayed Iron Man in the Marvel Cinematic Universe
 Entertainment|MC|In Mario Kart, which item targets the player currently in first place?|Blue Spiny Shell|Red Shell|Green Shell|Banana Peel
 Entertainment|MC|Which 1994 Disney animated film features the songs "Circle of Life" and "Hakuna Matata"?|The Lion King|Aladdin|Tarzan|Hercules
 Entertainment|MC|What is the name of Batman's secret identity in DC Comics?|Bruce Wayne|Clark Kent|Peter Parker|Barry Allen
+Entertainment|MC|Which 1997 film directed by James Cameron held the worldwide box office record for over a decade?|Titanic|Avatar|The Terminator|Aliens
+Entertainment|MC|What is the name of the fictional continent where most of Game of Thrones takes place?|Westeros|Essos|Middle-earth|Tamriel
+Entertainment|MC|Which video game series features cities like Vice City, Liberty City, and Los Santos?|Grand Theft Auto|Saints Row|Watch Dogs|Mafia
+Entertainment|MC|Who voiced the character Woody in Disney-Pixar's Toy Story films?|Tom Hanks|Tim Allen|Billy Crystal|John Goodman
+Entertainment|MC|Which rock band released the 1973 album The Dark Side of the Moon?|Pink Floyd|Led Zeppelin|Queen|The Doors
+Entertainment|MC|In the Pokémon franchise, what is the Pokédex number 0025 electric-type mascot?|Pikachu|Raichu|Jolteon|Electabuzz
+Entertainment|MC|Which movie features the famous line "Here's looking at you, kid"?|Casablanca|Gone with the Wind|Citizen Kane|The Maltese Falcon
+Entertainment|MC|What is the name of the wizard school attended by Harry Potter?|Hogwarts|Beauxbatons|Durmstrang|Ilvermorny
+Entertainment|MC|Which singer is widely known as the "King of Pop"?|Michael Jackson|Prince|Elvis Presley|Stevie Wonder
+Entertainment|MC|In Minecraft, which hostile green creature silently approaches players before exploding?|Creeper|Enderman|Zombie|Skeleton
+Entertainment|MC|Which director is known for the films Inception, The Dark Knight, and Interstellar?|Christopher Nolan|Denis Villeneuve|Quentin Tarantino|Martin Scorsese
+Entertainment|MC|What is the name of Han Solo's ship in Star Wars?|Millennium Falcon|Star Destroyer|X-Wing|Enterprise
+Entertainment|MC|Which 1985 film features Marty McFly traveling through time in a modified DeLorean?|Back to the Future|The Terminator|Ghostbusters|The Breakfast Club
+Entertainment|MC|Which video game franchise features the character Solid Snake?|Metal Gear|Splinter Cell|Hitman|Syphon Filter
+Entertainment|MC|In Breaking Bad, what is the street alias used by high school chemistry teacher Walter White?|Heisenberg|Fring|Pinkman|Saul
+Entertainment|MC|Which studio developed the video games The Legend of Zelda: Breath of the Wild and Super Mario Odyssey?|Nintendo|Sony|Square Enix|Capcom
+Entertainment|MC|Which animated Disney film features the song "Let It Go"?|Frozen|Tangled|Moana|Brave
+Entertainment|MC|Who played Jack Sparrow in the Pirates of the Caribbean film series?|Johnny Depp|Orlando Bloom|Geoffrey Rush|Javier Bardem
+Entertainment|MC|Which superhero is known as the "Man of Steel"?|Superman|Iron Man|Captain America|Thor
+Entertainment|MC|In The Lord of the Rings film trilogy, who directed all three movies?|Peter Jackson|Guillermo del Toro|Steven Spielberg|Ridley Scott
 Entertainment|TF|Darth Vader's famous line in The Empire Strikes Back is "Luke, I am your father."|False
 Entertainment|TF|The Legend of Zelda protagonist is named Link, not Zelda.|True
 Entertainment|TF|Walt Disney's Snow White and the Seven Dwarfs was the first full-length cel-animated feature film.|True
 Entertainment|TF|Friends was set primarily in the city of Chicago.|False
 Entertainment|TF|Pac-Man was originally designed to resemble a pizza with one slice removed.|True
 Entertainment|TF|The Nintendo Wii U was released before the original Nintendo Wii.|False
+Entertainment|TF|Toy Story (1995) was the first feature-length film created entirely with computer-generated imagery.|True
+Entertainment|TF|Elvis Presley was famously known as the "King of Rock and Roll".|True
+Entertainment|TF|In Star Wars, Yoda is a Sith Lord who trained Darth Maul.|False
+Entertainment|TF|The Simpsons is the longest-running American animated sitcom in television history.|True
+Entertainment|TF|Tetris was originally created by Soviet software engineer Alexey Pajitnov.|True
+Entertainment|TF|The Oscars (Academy Awards) are presented annually for excellence in the music recording industry.|False
+Entertainment|TF|Spider-Man's alter ego in Marvel Comics is Peter Parker.|True
+Entertainment|TF|The Lord of the Rings: The Return of the King won 11 Academy Awards, tying the all-time record.|True
+Entertainment|TF|Sonic the Hedgehog was created as the mascot for Nintendo.|False
 
 # ------------------------------------------------------------------------------
-# SCIENCE
+# SCIENCE (35 MC, 15 TF)
 # ------------------------------------------------------------------------------
 Science|MC|What is the chemical symbol for gold on the periodic table?|Au|Ag|Gd|Go
 Science|MC|Which planet in our solar system is known as the Red Planet?|Mars|Venus|Jupiter|Saturn
@@ -142,9 +287,38 @@ Science|MC|Which subatomic particle carries a negative electric charge?|Electron
 Science|MC|How many bones are in the typical adult human body?|206|186|226|256
 Science|MC|Which planet is the largest in our solar system?|Jupiter|Saturn|Neptune|Uranus
 Science|MC|What process do plants use to convert sunlight into chemical energy?|Photosynthesis|Respiration|Fermentation|Transpiration
+Science|MC|What is the chemical symbol for the element oxygen?|O|Ox|Og|Om
+Science|MC|Which planet in our solar system is famous for its prominent ring system?|Saturn|Mars|Mercury|Venus
+Science|MC|What is the pH value of pure neutral water at 25 degrees Celsius?|7|0|14|5
+Science|MC|Which part of the human eye controls the size of the pupil?|Iris|Cornea|Retina|Optic Nerve
+Science|MC|What is the most abundant chemical element in the observable universe?|Hydrogen|Helium|Oxygen|Carbon
+Science|MC|Which scientist proposed the three laws of motion and universal gravitation?|Isaac Newton|Albert Einstein|Galileo Galilei|Nikola Tesla
+Science|MC|What is the basic unit of heredity passed from parents to offspring?|Gene|Chromosome|Protein|Enzyme
+Science|MC|Which state of matter has a definite volume but no definite shape?|Liquid|Solid|Gas|Plasma
+Science|MC|What is the largest organ of the human body?|Skin|Liver|Brain|Lungs
+Science|MC|Which type of blood cell helps the body fight infections?|White blood cell|Red blood cell|Platelet|Plasma cell
+Science|MC|What is the nearest star to Earth?|The Sun|Proxima Centauri|Sirius|Alpha Centauri A
+Science|MC|Which gas do plants primarily absorb from the atmosphere during photosynthesis?|Carbon dioxide|Nitrogen|Oxygen|Methane
+Science|MC|What is the SI unit of electrical resistance?|Ohm|Volt|Ampere|Watt
+Science|MC|Which layer of Earth's atmosphere contains the majority of the ozone layer?|Stratosphere|Troposphere|Mesosphere|Thermosphere
+Science|MC|What is the chemical symbol for iron on the periodic table?|Fe|Ir|In|I
+Science|MC|Which organelle in plant cells contains chlorophyll and conducts photosynthesis?|Chloroplast|Mitochondrion|Vacuole|Lysosome
+Science|MC|What is the boiling point of pure water at standard sea-level atmospheric pressure in Celsius?|100|0|212|50
+Science|MC|Which blood type is known as the universal red blood cell donor?|O negative|AB positive|A positive|B negative
+Science|MC|What type of rock is formed from the cooling and solidification of magma or lava?|Igneous|Sedimentary|Metamorphic|Fossiliferous
+Science|MC|Which planet is closest to the Sun in our solar system?|Mercury|Venus|Earth|Mars
 Science|TF|Sound travels faster through water than it does through air.|True
 Science|TF|Humans share zero DNA with other living organisms on Earth.|False
 Science|TF|An electron has significantly less mass than a proton.|True
 Science|TF|Venus is the hottest planet in our solar system despite not being closest to the Sun.|True
 Science|TF|Diamonds and graphite are both composed entirely of carbon atoms.|True
 Science|TF|Antibiotics are effective treatments against viral infections like the common cold.|False
+Science|TF|The human heart has four chambers: two atria and two ventricles.|True
+Science|TF|Light year is a unit used to measure time rather than distance.|False
+Science|TF|Water expands in volume when it freezes into ice.|True
+Science|TF|DNA stands for deoxyribonucleic acid.|True
+Science|TF|Sharks have skeletons made entirely of solid bone rather than cartilage.|False
+Science|TF|Absolute zero is the lowest theoretically possible temperature, equal to 0 Kelvin.|True
+Science|TF|The Moon produces its own visible light through nuclear fusion.|False
+Science|TF|Helium is lighter than the surrounding nitrogen-oxygen air in Earth's atmosphere.|True
+Science|TF|All bacteria are harmful pathogens that cause disease in humans.|False

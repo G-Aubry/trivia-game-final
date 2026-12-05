@@ -4,11 +4,9 @@
 - 11/13/26
  */
 
-#ifndef TEST_ROUNDS_H
-#define TEST_ROUNDS_H
+#ifndef ROUND_TESTS_H
+#define ROUND_TESTS_H
 
-#include <random>
+void runRoundTests();
 
-void runRoundTests(std::mt19937& rng);
-
-#endif // TEST_ROUNDS_H
+#endif // ROUND_TESTS_H

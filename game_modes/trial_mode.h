@@ -19,11 +19,16 @@ private:
     bool hardcore;
 
     static void displayIntroStory(bool isHardcore, std::ostream& out);
-    static void displayRoundTransition(size_t roundIdx, int& lives, bool isHardcore, std::ostream& out);
+    static void displayRoundTransition(size_t roundIdx, int& lives, bool isHardcore,
+        std::ostream& out);
     static void displayLossVerdict(size_t failedRoundIdx, bool isHardcore, std::ostream& out);
     void playTrialSlice(const std::vector<base_question*>& pool, size_t startIdx,
                         size_t count, int& lives, std::istream& in, std::ostream& out);
     void playBossQuestion(std::istream& in, std::ostream& out);
+    static void bossResult(std::ostream& out, int bossLives);
+    static void hardcoreIntro(std::ostream& out);
+    static void normalIntro(std::ostream& out);
+    void roundLoop(int& lives, size_t& roundIdx, std::istream& in, std::ostream& out);
 
 protected:
     void executeGame(std::istream& in, std::ostream& out) override;

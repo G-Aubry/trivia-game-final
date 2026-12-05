@@ -36,6 +36,8 @@ set(TEST_SOURCES
         tests/test_questions.h
         tests/test_rounds.cpp
         tests/test_rounds.h
+        tests/test_gamemodes.cpp
+        tests/test_gamemodes.h
 )
 add_executable(trivia main.cpp ${TRIVIA_FILES})
 add_executable(trivia_tests ${TEST_SOURCES} ${TRIVIA_FILES})

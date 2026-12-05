@@ -6,71 +6,114 @@
 
 #include "test_rounds.h"
 #include "../questions/true_false.h"
-#include "../rounds/classic_round.h"
+#include "../rounds/base_round.h"
 #include "../rounds/chaos_round.h"
+#include "../rounds/classic_round.h"
 #include <cassert>
 #include <iostream>
+#include <memory>
+#include <random>
 #include <sstream>
+#include <string>
 #include <vector>
 
-static void testClassicScoringAndInput() {
-    std::cout << "  [TEST] Classic Round Scoring & Input Validation...";
-    true_false q1("Science", "Water boils at 100C.", "True");   // Answer: A
-    true_false q2("Science", "The sun is cold.", "False");      // Answer: B
-    true_false q3("Science", "Humans need oxygen.", "True");    // Answer: A
-    classic_round round("Science", {&q1, &q2, &q3});
+namespace {
 
-    // Inputs: valid 'a', invalid 'Apple' & 'Z' before valid 'b', then lowercase 'a'
-    std::istringstream fakeIn("a\nApple\nZ\nb\na\n");
-    std::ostringstream fakeOut;
-    round.playRound(fakeIn, fakeOut);
+std::vector<std::unique_ptr<base_question>> buildSamplePool() {
+    std::vector<std::unique_ptr<base_question>> pool;
+    pool.push_back(std::make_unique<true_false>("Science", "Q1", "True"));
+    pool.push_back(std::make_unique<true_false>("Science", "Q2", "False"));
+    pool.push_back(std::make_unique<true_false>("Science", "Q3", "True"));
+    return pool;
+}
 
-    // Points: (100 + 10) + (100 + 20) + (100 + 30) = 360
-    assert(round.getCategory() == "Science");
-    assert(round.getRoundScore() == 360);
-    assert(round.getBestStreak() == 3);
+std::vector<base_question*> toRawPointers(const std::vector<std::unique_ptr<base_question>>& pool) {
+    std::vector<base_question*> raw;
+    for (const auto& q : pool) {
+        raw.push_back(q.get());
+    }
+    return raw;
+}
+
+void testClassicRoundConstructorsAndScoring() {
+    auto pool = buildSamplePool();
+    classic_round defaultRound(toRawPointers(pool));
+    assert(defaultRound.getCategory() == "Random");
+    assert(defaultRound.getRoundTitle() == "Random");
+    assert(defaultRound.getQuestionCount() == 3);
+
+    classic_round sciRound("Science", toRawPointers(pool));
+    assert(sciRound.getCategory() == "Science");
+
+    // A=True (110 pts, streak 1), B=False (120 pts, streak 2), B=wrong (0 pts, streak 0)
+    std::istringstream input("A\nB\nB\n");
+    std::ostringstream output;
+    sciRound.playRound(input, output);
+
+    assert(sciRound.getQuestionsAttempted() == 3);
+    assert(sciRound.getCorrectCount() == 2);
+    assert(sciRound.getRoundScore() == 230);
+    assert(sciRound.getCurrentStreak() == 0);
+    assert(sciRound.getBestStreak() == 2);
+}
+
+void testInputValidationAndMultipliers() {
+    auto pool = buildSamplePool();
+    classic_round round("Science", toRawPointers(pool));
+
+    // Rejects multi-char ("AB"), out-of-range ("C" for TF), and digits ("1") before accepting lowercase "a"
+    // Starting streak = 2 -> first answer hits streak 3 -> (100 + 30) * 2x multiplier = 260 pts
+    std::istringstream input("AB\nC\n1\na\nb\na\n");
+    std::ostringstream output;
+    round.playRound(input, output, 2, 2, nullptr);
+
     assert(round.getCorrectCount() == 3);
-    std::cout << " PASSED\n";
+    assert(round.getBestStreak() == 5);
+    assert(round.getRoundScore() == (130 * 2) + (140 * 2) + (150 * 2));
+    assert(output.str().find("Invalid choice.") != std::string::npos);
 }
 
-static void testCarryOverStreakAndRandomClassic() {
-    std::cout << "  [TEST] Cross-Round Streak & Random Classic...";
-    true_false q1("History", "1969 was the moon landing.", "True"); // Answer: A
-    true_false q2("History", "Rome is in France.", "False");        // Answer: B
-    classic_round round({&q1, &q2});
+void testLifeDepletionStopsRoundEarly() {
+    auto pool = buildSamplePool();
+    classic_round round("Science", toRawPointers(pool));
 
-    std::istringstream fakeIn("A\nA\n"); // Correct (streak 4), then Wrong (reset)
-    std::ostringstream fakeOut;
-    round.playRound(fakeIn, fakeOut, 3); // Carry over active streak of 3
+    int lives = 2;
+    // Two wrong answers ("B" on Q1, "A" on Q2) exhaust 2 lives; Q3 should never be attempted
+    std::istringstream input("B\nA\nA\n");
+    std::ostringstream output;
+    round.playRound(input, output, 0, 1, &lives);
 
-    // Q1 scores 100 + (4 * 10) = 140; Q2 scores 0
-    assert(round.getCategory() == "Random");
-    assert(round.getRoundScore() == 140);
-    assert(round.getBestStreak() == 4);
-    assert(round.getCurrentStreak() == 0);
-    std::cout << " PASSED\n";
-}
-
-static void testChaosRoundNegativeAndRandom(std::mt19937& rng) {
-    std::cout << "  [TEST] Chaos Round Random Points & Negative Score...";
-    true_false q1("Sports", "A touchdown is 6 points.", "True"); // Answer: A
-    true_false q2("Sports", "A marathon is 5 miles.", "False");   // Answer: B
-    chaos_round round({&q1, &q2}, rng);
-
-    std::istringstream fakeIn("B\nA\n"); // Both wrong -> two random penalties
-    std::ostringstream fakeOut;
-    round.playRound(fakeIn, fakeOut);
-
-    assert(round.getRoundScore() <= -100 && round.getRoundScore() >= -300);
+    assert(lives == 0);
+    assert(round.getQuestionsAttempted() == 2);
     assert(round.getCorrectCount() == 0);
-    assert(round.getCurrentStreak() == 0);
-    std::cout << " PASSED\n";
+    assert(round.getRoundScore() == 0);
 }
 
-void runRoundTests(std::mt19937& rng) {
-    std::cout << "\n--- Starting Round Test Suite ---\n";
-    testClassicScoringAndInput();
-    testCarryOverStreakAndRandomClassic();
-    testChaosRoundNegativeAndRandom(rng);
-    std::cout << "--- Round Test Suite Completed Successfully ---\n";
+void testChaosRoundPointBounds() {
+    auto pool = buildSamplePool();
+    std::mt19937 rng(42);
+    chaos_round round(toRawPointers(pool), rng);
+
+    assert(round.getRoundTitle() == "Chaos");
+
+    // Q1 correct (streak 1 -> +60..+260), Q2 wrong (streak 0 -> -50..-150), Q3 correct (streak 1 -> +60..+260)
+    std::istringstream input("A\nA\nA\n");
+    std::ostringstream output;
+    round.playRound(input, output);
+
+    assert(round.getQuestionsAttempted() == 3);
+    assert(round.getCorrectCount() == 2);
+    assert(round.getBestStreak() == 1);
+    // Net score must fall within theoretical min (60 - 150 + 60 = -30) and max (260 - 50 + 260 = 470)
+    assert(round.getRoundScore() >= -30 && round.getRoundScore() <= 470);
+}
+
+} // namespace
+
+void runRoundTests() {
+    testClassicRoundConstructorsAndScoring();
+    testInputValidationAndMultipliers();
+    testLifeDepletionStopsRoundEarly();
+    testChaosRoundPointBounds();
+    std::cout << "[PASS] Round tests\n";
 }

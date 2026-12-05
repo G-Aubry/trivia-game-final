@@ -11,7 +11,8 @@
 
 constexpr double PERCENT_MULTIPLIER = 100.0;
 
-base_game_mode::base_game_mode(std::string title, const question_bank& qBank, std::mt19937& randomEngine)
+base_game_mode::base_game_mode(std::string title, const question_bank& qBank,
+    std::mt19937& randomEngine)
     : modeTitle(std::move(title)),
       bank(qBank),
       rng(randomEngine),

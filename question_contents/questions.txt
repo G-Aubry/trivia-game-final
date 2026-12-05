@@ -322,3 +322,57 @@ Science|TF|Absolute zero is the lowest theoretically possible temperature, equal
 Science|TF|The Moon produces its own visible light through nuclear fusion.|False
 Science|TF|Helium is lighter than the surrounding nitrogen-oxygen air in Earth's atmosphere.|True
 Science|TF|All bacteria are harmful pathogens that cause disease in humans.|False
+
+# ------------------------------------------------------------------------------
+# NURSING (35 MC, 15 TF)
+# ------------------------------------------------------------------------------
+Nursing|MC|Who is widely considered the founder of modern nursing for her work during the Crimean War?|Florence Nightingale|Clara Barton|Dorothea Dix|Mary Seacole
+Nursing|MC|Which nurse founded the American Red Cross in 1881?|Clara Barton|Florence Nightingale|Lillian Wald|Margaret Sanger
+Nursing|MC|What is the normal resting heart rate range in beats per minute for a healthy adult?|60 to 100 bpm|40 to 60 bpm|100 to 120 bpm|120 to 140 bpm
+Nursing|MC|Which cranial nerve is responsible for regulating heart rate, digestion, and the parasympathetic nervous system?|Vagus nerve (CN X)|Optic nerve (CN II)|Trigeminal nerve (CN V)|Facial nerve (CN VII)
+Nursing|MC|What does the medical abbreviation "NPO" instruct regarding a patient's intake?|Nothing by mouth|Every hour|As needed|By intramuscular injection
+Nursing|MC|Which electrolyte imbalance is characterized by a serum potassium level below 3.5 mEq/L?|Hypokalemia|Hypernatremia|Hypercalcemia|Hypomagnesemia
+Nursing|MC|In the Glasgow Coma Scale, what is the highest possible total score for a fully awake and oriented patient?|15|10|12|20
+Nursing|MC|Which intramuscular injection site is generally preferred for adults due to its large muscle mass and distance from major nerves and blood vessels?|Ventrogluteal|Dorsogluteal|Deltoid|Rectus femoris
+Nursing|MC|What is the normal pH range of human arterial blood?|7.35 to 7.45|7.15 to 7.25|7.50 to 7.65|6.80 to 7.00
+Nursing|MC|Which organization administers the NCLEX licensure examination for registered nurses in the United States?|NCSBN|ANA|CDC|WHO
+Nursing|MC|What is the antidote administered to reverse an acute opioid overdose?|Naloxone|Flumazenil|Vitamin K|Protamine sulfate
+Nursing|MC|Which heart valve separates the left atrium from the left ventricle?|Mitral (bicuspid) valve|Tricuspid valve|Pulmonary valve|Aortic valve
+Nursing|MC|What position places a patient lying flat on their back with the head of the bed elevated 45 to 60 degrees?|Fowler's position|Trendelenburg position|Sims' position|Prone position
+Nursing|MC|Which laboratory test is most commonly used to monitor long-term blood glucose control over the preceding 2 to 3 months?|Hemoglobin A1C|Fasting plasma glucose|Oral glucose tolerance test|Serum creatinine
+Nursing|MC|What is the first step of the five-step nursing process (ADPIE)?|Assessment|Diagnosis|Planning|Implementation
+Nursing|MC|Which vitamin is administered as an antidote to reverse excessive anticoagulation caused by warfarin?|Vitamin K|Vitamin B12|Vitamin C|Vitamin D
+Nursing|MC|Which type of isolation precautions is required for a patient diagnosed with active pulmonary tuberculosis?|Airborne precautions|Droplet precautions|Contact precautions|Protective environment
+Nursing|MC|What is the normal respiratory rate range in breaths per minute for a resting adult?|12 to 20 breaths/min|6 to 10 breaths/min|24 to 32 breaths/min|30 to 40 breaths/min
+Nursing|MC|Which auscultatory site on the chest is located at the fifth intercostal space at the left midclavicular line?|Apical (mitral) area|Aortic area|Pulmonic area|Erb's point
+Nursing|MC|What medical term describes difficulty or labored breathing?|Dyspnea|Apnea|Tachypnea|Bradypnea
+Nursing|MC|Which blood pressure reading is considered the threshold for Stage 1 hypertension according to AHA guidelines?|130/80 mmHg|110/70 mmHg|120/75 mmHg|150/95 mmHg
+Nursing|MC|What is the term for bluish discoloration of the skin and mucous membranes caused by inadequate oxygenation?|Cyanosis|Jaundice|Pallor|Erythema
+Nursing|MC|Which cranial nerve is assessed when checking pupillary constriction in response to light?|Oculomotor nerve (CN III)|Olfactory nerve (CN I)|Trochlear nerve (CN IV)|Abducens nerve (CN VI)
+Nursing|MC|Which intravenous solution is classified as an isotonic crystalloid?|0.9% Sodium Chloride (Normal Saline)|0.45% Sodium Chloride|3% Sodium Chloride|Dextrose 10% in Water
+Nursing|MC|What is the primary organ responsible for metabolizing the majority of administered medications?|Liver|Kidneys|Pancreas|Spleen
+Nursing|MC|Which nursing pioneer established the Henry Street Settlement in New York City and coined the term "public health nurse"?|Lillian Wald|Mary Eliza Mahoney|Isabel Hampton Robb|Dorothea Dix
+Nursing|MC|What does the "S" stand for in the SBAR clinical communication framework?|Situation|Symptoms|Safety|Summary
+Nursing|MC|Which lab value is a primary indicator of kidney function alongside serum creatinine?|Blood Urea Nitrogen (BUN)|Alanine Aminotransferase (ALT)|Troponin I|Bilirubin
+Nursing|MC|What is the term for low blood glucose, typically defined as below 70 mg/dL?|Hypoglycemia|Hyperglycemia|Hyponatremia|Hypovolemia
+Nursing|MC|Which protective equipment item should be removed first when doffing standard contact isolation PPE to minimize contamination?|Gloves|Gown|Mask|Goggles
+Nursing|MC|Which cardiac biomarker rises within hours of myocardial injury and is the gold standard for diagnosing a myocardial infarction?|Troponin|Amylase|Lipase|Albumin
+Nursing|MC|What is the angle of needle insertion typically used for a subcutaneous injection?|45 to 90 degrees|10 to 15 degrees|5 to 10 degrees|120 degrees
+Nursing|MC|Which scale is widely used by nurses to assess a patient's risk for developing pressure injuries?|Braden Scale|Apgar Score|Morse Fall Scale|FACES Scale
+Nursing|MC|Who was the first African American licensed professional nurse in the United States, graduating in 1879?|Mary Eliza Mahoney|Harriet Tubman|Sojourner Truth|Susie King Taylor
+Nursing|MC|What does the medication administration abbreviation "PRN" mean?|As needed|Before meals|At bedtime|Twice daily
+Nursing|TF|A patient with Type O negative blood is considered the universal red blood cell donor.|True
+Nursing|TF|Standard hand hygiene with alcohol-based hand rub is sufficient to kill Clostridioides difficile (C. diff) spores.|False
+Nursing|TF|The Apgar score evaluates a newborn at 1 minute and 5 minutes after birth across five criteria.|True
+Nursing|TF|Insulin is a hormone produced by the alpha cells of the pancreas.|False
+Nursing|TF|A Stage 1 pressure injury is characterized by intact skin with non-blanchable redness.|True
+Nursing|TF|Potassium chloride should never be administered as an undiluted IV push bolus.|True
+Nursing|TF|Systolic blood pressure measures the pressure in the arteries when the heart muscle rests between beats.|False
+Nursing|TF|Hepatitis B vaccination is recommended for healthcare workers due to potential bloodborne pathogen exposure.|True
+Nursing|TF|Droplet precautions require the use of a fit-tested N95 respirator for all routine patient care.|False
+Nursing|TF|The Glasgow Coma Scale evaluates eye opening, verbal response, and motor response.|True
+Nursing|TF|Hyperkalemia can cause peaked T waves and dangerous cardiac arrhythmias on an electrocardiogram.|True
+Nursing|TF|Enteral nutrition delivers nutrients directly into the bloodstream through a central vein.|False
+Nursing|TF|The five rights of medication administration include right patient, right drug, right dose, right route, and right time.|True
+Nursing|TF|A pulse oximetry reading of 82% on room air is considered normal for a healthy adult.|False
+Nursing|TF|Informed consent requires the healthcare provider to explain the procedure, risks, benefits, and alternatives before the patient signs.|True

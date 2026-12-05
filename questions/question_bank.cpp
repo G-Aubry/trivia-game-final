@@ -40,7 +40,8 @@ std::vector<std::string> question_bank::tokenizeLine(const std::string& line) {
     return tokens;
 }
 
-std::unique_ptr<base_question> question_bank::createMC(const std::vector<std::string>& tokens, std::mt19937& rng) {
+std::unique_ptr<base_question> question_bank::createMC(const std::vector<std::string>& tokens,
+    std::mt19937& rng) {
     std::vector<std::string> opts(tokens.begin() + ANSWER_INDEX, tokens.end());
     return std::make_unique<multiple_choice>(
         tokens[CATEGORY_INDEX], tokens[QUESTION_INDEX], opts, tokens[ANSWER_INDEX], rng);
@@ -104,7 +105,8 @@ std::vector<base_question*> question_bank::getQuestionsByCategory(
     return result;
 }
 
-std::vector<base_question*> question_bank::getRandomQuestions(const size_t count, std::mt19937& rng) const {
+std::vector<base_question*> question_bank::getRandomQuestions(const size_t count,
+    std::mt19937& rng) const {
     std::vector<base_question*> allQuestions;
     for (auto& pair : categorizedQuestions) {
         for (auto& qPtr : pair.second) {

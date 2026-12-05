@@ -16,6 +16,15 @@
 
 constexpr int MAIN_EXIT_CHOICE = 5;
 constexpr int SUBMENU_BACK_CHOICE = 3;
+constexpr int BANK_BACK_CHOICE = 5;
+constexpr int CASUAL_ROUNDS = 3;
+constexpr int CASUAL_QUESTIONS = 5;
+constexpr size_t NUM_BANK_TIERS = 4;
+constexpr int CHOICE_CLASSIC = 1;
+constexpr int CHOICE_CHAOS = 2;
+constexpr int CHOICE_BANK = 3;
+constexpr int CHOICE_TRIAL = 4;
+
 
 terminal_trivia::terminal_trivia(std::string mainFile, std::string bossFile)
     : rng(std::random_device{}()),
@@ -28,17 +37,16 @@ bool terminal_trivia::loadDatabases() {
 
 int terminal_trivia::promptRangeChoice(const int minVal, const int maxVal,
                                        std::istream& in, std::ostream& out) {
-    int choice = 0;
+    int choice = maxVal;
     std::string token;
-    while (choice < minVal || choice > maxVal) {
-        out << "Select an option (" << minVal << "-" << maxVal << "): ";
-        if (!(in >> token)) {
-            return maxVal;
-        }
+    bool valid = false;
+    while (!valid && (out << "Select an option (" << minVal << "-" << maxVal << "): ")
+            && (in >> token)) {
         if (token.size() == 1 && token[0] >= ('0' + minVal) && token[0] <= ('0' + maxVal)) {
             choice = token[0] - '0';
+            valid = true;
         } else {
-            out << "Invalid selection. Enter a number from " << minVal << " to " << maxVal << ".\n";
+            out << "Invalid selection. Enter a number from " << minVal<< " to " <<maxVal << ".\n";
         }
     }
     return choice;
@@ -55,7 +63,8 @@ void terminal_trivia::displayMainMenu(std::ostream& out) {
     out << "  5. Exit\n";
 }
 
-std::unique_ptr<base_game_mode> terminal_trivia::selectClassicVariant(std::istream& in, std::ostream& out) {
+std::unique_ptr<base_game_mode> terminal_trivia::selectClassicVariant(std::istream& in,
+    std::ostream& out) {
     out << "\n--- Classic Mode ---\n";
     out << "  1. Standard (5 Rounds x 10 Questions)\n";
     out << "  2. Casual   (3 Rounds x 5 Questions)\n";
@@ -65,7 +74,7 @@ std::unique_ptr<base_game_mode> terminal_trivia::selectClassicVariant(std::istre
         return std::make_unique<classic_mode>(bank, rng);
     }
     if (sub == 2) {
-        return std::make_unique<classic_mode>(bank, rng, 3, 5, "Casual Classic");
+        return std::make_unique<classic_mode>(bank, rng, CASUAL_ROUNDS, CASUAL_QUESTIONS, "Casual Classic");
     }
     return nullptr;
 }
@@ -80,25 +89,25 @@ std::unique_ptr<base_game_mode> terminal_trivia::selectChaosVariant(std::istream
         return std::make_unique<chaos_mode>(bank, rng);
     }
     if (sub == 2) {
-        return std::make_unique<chaos_mode>(bank, rng, 3, 5, "Calm Chaos");
+        return std::make_unique<chaos_mode>(bank, rng, CASUAL_ROUNDS, CASUAL_QUESTIONS, "Calm Chaos");
     }
     return nullptr;
 }
 
-constexpr std::array<const char*, 4> BANK_TIER_LABELS = {
+constexpr std::array<const char*, NUM_BANK_TIERS> BANK_TIER_LABELS = {
     "Trivial Thievery   (10 Questions | 1 Life)",
     "Steady Stealing    (25 Questions | 3 Lives)",
     "Lackluster Larceny (50 Questions | 3 Lives)",
     "Arduous Attainment (100 Questions | 5 Lives)"
 };
-constexpr std::array<const char*, 4> BANK_TIER_TITLES = {
+constexpr std::array<const char*, NUM_BANK_TIERS> BANK_TIER_TITLES = {
     "Break the Bank: Trivial Thievery",
     "Break the Bank: Steady Stealing",
     "Break the Bank: Lackluster Larceny",
     "Break the Bank: Arduous Attainment"
 };
-constexpr std::array<size_t, 4> BANK_TIER_QUESTIONS = {10, 25, 50, 100};
-constexpr std::array<int, 4> BANK_TIER_LIVES = {1, 3, 3, 5};
+constexpr std::array<size_t, NUM_BANK_TIERS> BANK_TIER_QUESTIONS = {10, 25, 50, 100};
+constexpr std::array<int, NUM_BANK_TIERS> BANK_TIER_LIVES = {1, 3, 3, 5};
 
 std::unique_ptr<base_game_mode> terminal_trivia::selectBankVariant(std::istream& in, std::ostream& out) {
     out << "\n--- Break the Bank ---\n";
@@ -106,8 +115,8 @@ std::unique_ptr<base_game_mode> terminal_trivia::selectBankVariant(std::istream&
         out << "  " << (i + 1) << ". " << BANK_TIER_LABELS[i] << "\n";
     }
     out << "  5. Back to Main Menu\n";
-    int sub = promptRangeChoice(1, 5, in, out);
-    if (sub >= 1 && sub <= 4) {
+    int sub = promptRangeChoice(1, BANK_BACK_CHOICE, in, out);
+    if (sub >= 1 && sub <= NUM_BANK_TIERS) {
         const auto idx = static_cast<size_t>(sub - 1);
         return std::make_unique<break_the_bank_mode>(
             bank, rng, BANK_TIER_QUESTIONS[idx], BANK_TIER_LIVES[idx], BANK_TIER_TITLES[idx]);
@@ -132,16 +141,16 @@ std::unique_ptr<base_game_mode> terminal_trivia::selectTrialVariant(std::istream
 
 std::unique_ptr<base_game_mode> terminal_trivia::createSelectedMode(const int choice,
                                                                     std::istream& in, std::ostream& out) {
-    if (choice == 1) {
+    if (choice == CHOICE_CLASSIC) {
         return selectClassicVariant(in, out);
     }
-    if (choice == 2) {
+    if (choice == CHOICE_CHAOS) {
         return selectChaosVariant(in, out);
     }
-    if (choice == 3) {
+    if (choice == CHOICE_BANK) {
         return selectBankVariant(in, out);
     }
-    if (choice == 4) {
+    if (choice == CHOICE_TRIAL) {
         return selectTrialVariant(in, out);
     }
     return nullptr;

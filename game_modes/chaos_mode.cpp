@@ -17,9 +17,9 @@ chaos_mode::chaos_mode(const question_bank& qBank, std::mt19937& randomEngine,
       numRounds(rounds),
       questionsPerRound(qPerRound) {}
 
-void chaos_mode::playChaosRoundSlice(const std::vector<base_question*>& pool, const size_t startIdx,
-                                     const size_t count, const int multiplier,
-                                     std::istream& in, std::ostream& out) {
+void chaos_mode::playChaosRoundSlice(const std::vector<base_question*>& pool,
+            const size_t startIdx, const size_t count, const int multiplier,
+            std::istream& in, std::ostream& out) {
     auto first = pool.begin() + static_cast<std::ptrdiff_t>(startIdx);
     auto last = first + static_cast<std::ptrdiff_t>(count);
     std::vector<base_question*> slice(first, last);
@@ -29,12 +29,14 @@ void chaos_mode::playChaosRoundSlice(const std::vector<base_question*>& pool, co
 }
 
 void chaos_mode::executeGame(std::istream& in, std::ostream& out) {
-    std::vector<base_question*> pool = bank.getRandomQuestions(numRounds * questionsPerRound, rng);
+    std::vector<base_question*> pool = bank.getRandomQuestions(numRounds * questionsPerRound,
+        rng);
     size_t actualRounds = (questionsPerRound > 0) ? (pool.size() / questionsPerRound) : 0;
     for (size_t i = 0; i < actualRounds; ++i) {
         int multiplier = 1 + static_cast<int>(i / ROUND_MULTIPLIER_STEP);
         out << "\n>>> CHAOS ROUND " << (i + 1) << " OF " << actualRounds
             << " (" << multiplier << "x SCORE MULTIPLIER) <<<";
-        playChaosRoundSlice(pool, i * questionsPerRound, questionsPerRound, multiplier, in, out);
+        playChaosRoundSlice(pool, i * questionsPerRound, questionsPerRound,
+            multiplier, in, out);
     }
 }

@@ -8,7 +8,6 @@
 #define BREAK_THE_BANK_MODE_H
 
 #include "base_game_mode.h"
-#include <iostream>
 #include <random>
 #include <string>
 
@@ -27,8 +26,8 @@ protected:
     void displayModeBanner(std::ostream &out) const override;
 
 public:
-    break_the_bank_mode(const question_bank& qBank, std::mt19937& randomEngine, size_t maxQuestions = 0,
-        int lives = 3, std::string title = "Break the Bank");
+    break_the_bank_mode(const question_bank& qBank, std::mt19937& randomEngine,
+        size_t maxQuestions = 0, int lives = 3, std::string title = "Break the Bank");
     ~break_the_bank_mode() override = default;
 };
 

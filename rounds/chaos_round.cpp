@@ -33,7 +33,8 @@ int chaos_round::calculatePoints(const bool isCorrect, const int streak) {
 
 void chaos_round::displayRoundSummary(std::ostream& out) const {
     size_t total = questions.size();
-    double accuracy = (total > 0) ? (static_cast<double>(correctCount) / total) * PERCENT_MULTIPLIER : 0.0;
+    double accuracy = (total > 0) ? (static_cast<double>(correctCount) / total) *
+        PERCENT_MULTIPLIER : 0.0;
     out << "----------------------------------------\n";
     out << "  ROUND SUMMARY\n";
     out << "  Net Score:   " << roundScore << " pts\n";
@@ -43,7 +44,8 @@ void chaos_round::displayRoundSummary(std::ostream& out) const {
     out << "----------------------------------------\n";
 }
 
-void chaos_round::executeRound(std::istream& in, std::ostream& out, const int startingStreak, const int scoreMultiplier, int* remainingLives) {
+void chaos_round::executeRound(std::istream& in, std::ostream& out, const int startingStreak,
+        const int scoreMultiplier, int* remainingLives) {
     base_round::executeRound(in, out, startingStreak, scoreMultiplier, remainingLives);
     displayRoundSummary(out);
 }

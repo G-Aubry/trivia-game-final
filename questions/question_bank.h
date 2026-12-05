@@ -23,8 +23,10 @@ private:
  static void trimString(std::string& str);
  static std::vector<std::string> tokenizeLine(const std::string& line);
 
- static std::unique_ptr<base_question> parseLine(const std::vector<std::string>& tokens, std::mt19937& rng);
- static std::unique_ptr<base_question> createMC(const std::vector<std::string>& tokens, std::mt19937& rng);
+ static std::unique_ptr<base_question> parseLine(const std::vector<std::string>& tokens,
+  std::mt19937& rng);
+ static std::unique_ptr<base_question> createMC(const std::vector<std::string>& tokens,
+  std::mt19937& rng);
  static std::unique_ptr<base_question> createTF(const std::vector<std::string>& tokens);
  void addParsedQuestion(const std::string& line, std::mt19937& rng);
 
@@ -46,7 +48,8 @@ public:
   * @param rng ensures order is randomized
   * @return a vector containing the questions
   */
- std::vector<base_question*> getQuestionsByCategory(const std::string& category, size_t count, std::mt19937& rng) const;
+ std::vector<base_question*> getQuestionsByCategory(const std::string& category,
+  size_t count, std::mt19937& rng) const;
 
  /**
   * Extracts a random selection of questions

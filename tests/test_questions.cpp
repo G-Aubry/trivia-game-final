@@ -12,63 +12,131 @@
 #include <iostream>
 #include <cassert>
 #include <vector>
+#include <cstdio>
+#include <fstream>
+#include <random>
+#include <string>
 
-static void testMultipleChoice(std::mt19937& rng) {
-    std::cout << "  [TEST] Multiple Choice Question...";
-    std::vector<std::string> opts = {"1969", "1965", "1968", "1972"};
-    multiple_choice mc("History", "Apollo 11 year?", opts, "1969", rng);
+namespace {
 
-    assert(mc.getType() == "MC");
-    assert(mc.getCategory() == "History");
-    assert(mc.getOptionCount() == 4);
-
-    size_t correctCount = 0;
-    for (size_t i = 0; i < mc.getOptionCount(); ++i) {
-        if (mc.isCorrect(i)) {
-            correctCount++;
+size_t findCorrectIndex(const base_question& question) {
+    const auto& opts = question.getOptions();
+    for (size_t i = 0; i < opts.size(); ++i) {
+        if (opts[i] == question.getAnswer()) {
+            return i;
         }
     }
-    assert(correctCount == 1);
-    assert(!mc.isCorrect(99));
-    std::cout << " PASSED\n";
+    return opts.size();
 }
 
-static void testTrueFalse() {
-    std::cout << "  [TEST] True/False Question...";
-    true_false tf("Science", "The earth is flat.", "False");
+void writeTempFile(const std::string& filename, const std::string& content) {
+    std::ofstream out(filename);
+    assert(out.is_open());
+    out << content;
+}
 
-    assert(tf.getType() == "TF");
+void testTrueFalseBasics() {
+    true_false tf("Science", "Water boils at 100C at sea level.", "True");
+
     assert(tf.getCategory() == "Science");
+    assert(tf.getQuestion() == "Water boils at 100C at sea level.");
+    assert(tf.getAnswer() == "True");
+    assert(tf.getType() == "TF");
     assert(tf.getOptionCount() == 2);
     assert(tf.getOptions()[0] == "True");
     assert(tf.getOptions()[1] == "False");
-    assert(!tf.isCorrect(0));
-    assert(tf.isCorrect(1));
+    assert(tf.isCorrect(0));
+    assert(!tf.isCorrect(1));
     assert(!tf.isCorrect(2));
-    std::cout << " PASSED\n";
 }
 
-static void testQuestionBank(std::mt19937& rng) {
-    std::cout << "  [TEST] Question Bank Loading & Filtering...";
+void testMultipleChoiceShuffleAndAnswer() {
+    std::mt19937 rng(42);
+    std::vector<std::string> rawOpts = {"Bears", "Packers", "Lions", "Vikings"};
+    multiple_choice mc("Sports", "Which team is based in Chicago?", rawOpts, "Bears", rng);
+
+    assert(mc.getCategory() == "Sports");
+    assert(mc.getType() == "MC");
+    assert(mc.getOptionCount() == 4);
+
+    size_t correctIdx = findCorrectIndex(mc);
+    assert(correctIdx < mc.getOptionCount());
+    assert(mc.isCorrect(correctIdx));
+
+    size_t wrongIdx = (correctIdx + 1) % mc.getOptionCount();
+    assert(!mc.isCorrect(wrongIdx));
+    assert(!mc.isCorrect(99));
+}
+
+void testQuestionBankMissingFile() {
+    std::mt19937 rng(42);
     question_bank bank;
-    const bool loaded = bank.loadFromFile("../tests/test_set.txt", rng);
-    assert(loaded);
 
-    assert(bank.getCategories().size() == 5);
-    assert(bank.getCategoryQuestionCount("History") == 3);
-
-    auto subset = bank.getQuestionsByCategory("History", 2, rng);
-    assert(subset.size() == 2);
-
-    auto randomSample = bank.getRandomQuestions(5, rng);
-    assert(randomSample.size() == 5);
-    std::cout << " PASSED\n";
+    assert(!bank.loadFromFile("non_existent_questions_file.txt", rng));
+    assert(bank.getTotalQuestionCount() == 0);
+    assert(bank.getCategories().empty());
 }
 
-void runQuestionTests(std::mt19937& rng) {
-    std::cout << "\n--- Starting Question & Bank Test Suite ---\n";
-    testMultipleChoice(rng);
-    testTrueFalse();
-    testQuestionBank(rng);
-    std::cout << "--- Question & Bank Test Suite Completed Successfully ---\n";
+void testQuestionBankParsingAndFiltering() {
+    const std::string tempFile = "temp_test_questions.txt";
+    const std::string sampleData =
+        "# Comment line should be ignored\n"
+        "\n"
+        "  History | MC | Who was the 1st US President? | George Washington | John Adams | Thomas Jefferson | James Madison \n"
+        "History | TF | The Declaration of Independence was signed in 1776. | True\n"
+        "Science | TF | The Earth is flat. | False\n"
+        "Invalid | MC | Too few tokens | OnlyOneOption\n"
+        "Unknown | XX | Invalid question type | Ans1 | Ans2\n";
+
+    writeTempFile(tempFile, sampleData);
+
+    std::mt19937 rng(123);
+    question_bank bank;
+    assert(bank.loadFromFile(tempFile, rng));
+
+    assert(bank.getTotalQuestionCount() == 3);
+    assert(bank.getCategoryQuestionCount("History") == 2);
+    assert(bank.getCategoryQuestionCount("Science") == 1);
+    assert(bank.getCategoryQuestionCount("NonExistent") == 0);
+
+    std::remove(tempFile.c_str());
+}
+
+void testQuestionBankRetrieval() {
+    const std::string tempFile = "temp_test_retrieval.txt";
+    const std::string sampleData =
+        "Sports | TF | Q1 | True\n"
+        "Sports | TF | Q2 | False\n"
+        "Sports | TF | Q3 | True\n"
+        "Music  | TF | Q4 | True\n";
+
+    writeTempFile(tempFile, sampleData);
+
+    std::mt19937 rng(99);
+    question_bank bank;
+    assert(bank.loadFromFile(tempFile, rng));
+
+    auto sportsQs = bank.getQuestionsByCategory("Sports", 10, rng);
+    assert(sportsQs.size() == 3);
+
+    auto twoSportsQs = bank.getQuestionsByCategory("Sports", 2, rng);
+    assert(twoSportsQs.size() == 2);
+
+    assert(bank.getQuestionsByCategory("Art", 5, rng).empty());
+
+    auto randomQs = bank.getRandomQuestions(2, rng);
+    assert(randomQs.size() == 2);
+
+    std::remove(tempFile.c_str());
+}
+
+} // namespace
+
+void runQuestionTests() {
+    testTrueFalseBasics();
+    testMultipleChoiceShuffleAndAnswer();
+    testQuestionBankMissingFile();
+    testQuestionBankParsingAndFiltering();
+    testQuestionBankRetrieval();
+    std::cout << "[PASS] Question & QuestionBank tests\n";
 }

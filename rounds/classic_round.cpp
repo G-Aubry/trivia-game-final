@@ -22,7 +22,8 @@ classic_round::classic_round(std::vector<base_question*> qList)
 
 void classic_round::displayRoundSummary(std::ostream& out) const {
     size_t total = questions.size();
-    double accuracy = (total > 0) ? (static_cast<double>(correctCount) / total) * PERCENT_MULTIPLIER : 0.0;
+    double accuracy = (total > 0) ? (static_cast<double>(correctCount) / total) *
+        PERCENT_MULTIPLIER : 0.0;
     out << "----------------------------------------\n";
     out << "  " << category << " Round Summary: " << "\n";
     out << "  Score:       " << roundScore << " pts\n";
@@ -32,7 +33,8 @@ void classic_round::displayRoundSummary(std::ostream& out) const {
     out << "----------------------------------------\n";
 }
 
-void classic_round::executeRound(std::istream& in, std::ostream& out, const int startingStreak, const int scoreMultiplier, int* remainingLives) {
+void classic_round::executeRound(std::istream& in, std::ostream& out, const int startingStreak,
+    const int scoreMultiplier, int* remainingLives) {
     base_round::executeRound(in, out, startingStreak, scoreMultiplier, remainingLives);
     displayRoundSummary(out);
 }

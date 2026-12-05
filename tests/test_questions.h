@@ -4,11 +4,9 @@
 - 11/11/26
  */
 
-#ifndef TEST_QUESTIONS_H
-#define TEST_QUESTIONS_H
+#ifndef QUESTION_TESTS_H
+#define QUESTION_TESTS_H
 
-#include <random>
+void runQuestionTests();
 
-void runQuestionTests(std::mt19937& rng);
-
-#endif // TEST_QUESTIONS_H
+#endif // QUESTION_TESTS_H

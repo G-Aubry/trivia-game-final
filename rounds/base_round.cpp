@@ -44,7 +44,8 @@ void base_round::displayQuestionResult(const bool isCorrect, const int pointsEar
     out << "\n";
 }
 
-bool base_round::tryParseChoice(const std::string& token, const size_t maxOptions, size_t& outIdx) {
+bool base_round::tryParseChoice(const std::string& token, const size_t maxOptions,
+    size_t& outIdx) {
     if (token.size() != 1) {
         return false;
     }
@@ -53,7 +54,8 @@ bool base_round::tryParseChoice(const std::string& token, const size_t maxOption
     return upper >= 'A' && outIdx < maxOptions;
 }
 
-size_t base_round::promptUserChoice(const size_t maxOptions, std::istream& in, std::ostream& out) {
+size_t base_round::promptUserChoice(const size_t maxOptions,
+    std::istream& in, std::ostream& out) {
     size_t selection = 0;
     std::string token;
     bool valid = false;
@@ -66,14 +68,12 @@ size_t base_round::promptUserChoice(const size_t maxOptions, std::istream& in, s
     return selection;
 }
 
-void base_round::playRound(std::istream& in, std::ostream& out, const int startingStreak, const int scoreMultiplier, int* remainingLives) {
+void base_round::playRound(std::istream& in, std::ostream& out, const int startingStreak,
+    const int scoreMultiplier, int* remainingLives) {
     executeRound(in, out, startingStreak, scoreMultiplier, remainingLives);
 }
 
-void base_round::processQuestion(const size_t index, std::istream& in, std::ostream& out, const int scoreMultiplier, int* remainingLives) {
-    out << "Question " << (index + 1) << " of " << questions.size() << ":";
-    questions[index]->displayQuestion();
-    bool isCorrect = questions[index]->isCorrect(promptUserChoice(questions[index]->getOptionCount(), in, out));
+void base_round::updateStats(int* remainingLives, const bool isCorrect) {
     ++questionsAttempted;
     currentStreak = isCorrect ? (currentStreak + 1) : 0;
     bestStreak = std::max(bestStreak, currentStreak);
@@ -81,15 +81,26 @@ void base_round::processQuestion(const size_t index, std::istream& in, std::ostr
     if (!isCorrect && remainingLives != nullptr) {
         --(*remainingLives);
     }
-    int pts = calculatePoints(isCorrect, currentStreak) * (isCorrect ? scoreMultiplier : 1);
+}
+
+void base_round::processQuestion(const size_t index, std::istream& in, std::ostream& out,
+    const int scoreMultiplier, int* remainingLives) {
+    out << "Question " << (index + 1) << " of " << questions.size() << ":";
+    questions[index]->displayQuestion();
+    const bool isCorrect = questions[index]->isCorrect(
+        promptUserChoice(questions[index]-> getOptionCount(), in, out));
+    updateStats(remainingLives, isCorrect);
+    const int pts = calculatePoints(isCorrect, currentStreak) * (isCorrect ? scoreMultiplier : 1);
     roundScore += pts;
     displayQuestionResult(isCorrect, pts, remainingLives, out);
 }
 
-void base_round::executeRound(std::istream& in, std::ostream& out, const int startingStreak, const int scoreMultiplier, int* remainingLives) {
+void base_round::executeRound(std::istream& in, std::ostream& out, const int startingStreak,
+    const int scoreMultiplier, int* remainingLives) {
     currentStreak = startingStreak;
     displayRoundBanner(out);
-    for (size_t i = 0; i < questions.size() && (remainingLives == nullptr || *remainingLives > 0); ++i) {
+    for (size_t i = 0; i < questions.size() && (remainingLives == nullptr
+            || *remainingLives > 0); ++i) {
         processQuestion(i, in, out, scoreMultiplier, remainingLives);
     }
 }
